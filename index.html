@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta property="og:title" content="Valentine 💘">
+  <meta property="og:description" content="">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine</title>
+
+  <style>
+    :root{
+      --yes-size: 22px;
+      --gap: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      color: #4a0d2a;
+
+      background:
+        radial-gradient(1200px 600px at 20% 15%, rgba(255,105,180,0.35), transparent 55%),
+        radial-gradient(900px 500px at 80% 20%, rgba(255,0,102,0.25), transparent 60%),
+        radial-gradient(800px 500px at 50% 90%, rgba(255,182,193,0.45), transparent 60%),
+        linear-gradient(135deg, #fff0f6 0%, #ffd1e8 40%, #ffb3d9 100%);
+    }
+
+    /* floating hearts */
+    .hearts{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .heart{
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+      background: rgba(255, 20, 147, 0.75);
+      border-radius: 4px;
+      animation: floatUp linear infinite;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before{ left: -9px; top: 0; }
+    .heart::after{ left: 0; top: -9px; }
+    @keyframes floatUp{
+      from { transform: translateY(20vh) rotate(45deg); }
+      to   { transform: translateY(-120vh) rotate(45deg); }
+    }
+
+    .card{
+      width: min(720px, 92vw);
+      padding: 28px 22px 34px;
+      text-align: center;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(125, 0, 60, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1{
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0.3px;
+    }
+
+    .sub{
+      margin: 0 0 22px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity: 0.85;
+    }
+
+    /* кнопкова арена */
+    .btn-row{
+      position: relative;      /* для absolute NO */
+      width: min(520px, 88vw);
+      height: 120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gap);
+    }
+
+    button{
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 10px 26px rgba(125, 0, 60, 0.22);
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    button:active{ transform: translateY(1px) scale(0.99); }
+
+    /* YES — статична */
+    #yes{
+      font-size: var(--yes-size);
+      padding: 14px 44px;
+      background: linear-gradient(135deg, #ff2e93 0%, #ff5fb2 60%, #ff88c6 100%);
+      color: white;
+      z-index: 2;
+    }
+    #yes:hover{ filter: brightness(1.03); }
+
+    /* NO — спочатку як звичайна кнопка (біля YES) */
+    #no{
+      font-size: 8px;
+      padding: 3px 6px;
+      border-width: 1px;
+      border-style: solid;
+      border-color: rgba(177,0,75,0.25);
+      background: linear-gradient(135deg, #ffffff 0%, #ffe3f2 100%);
+      color: #b1004b;
+      box-shadow: 0 4px 10px rgba(125, 0, 60, 0.18);
+      z-index: 99999;
+    }
+
+    /* -------- Popup overlays -------- */
+    .popup-overlay{
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,0.35);
+      z-index: 9999;
+      padding: 16px;
+    }
+    .popup-overlay.show{ display: grid; }
+
+    .popup{
+      width: min(420px, 92vw);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 20px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+      padding: 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .popup img{
+      width: min(280px, 70vw);
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 14px 30px rgba(125, 0, 60, 0.22);
+      display: block;
+      margin: 6px auto 8px;
+    }
+    .popup-text{
+      margin: 10px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #4a0d2a;
+    }
+
+    .popup-yes{
+      padding: 36px 28px;
+    }
+
+    .popup-text.big{
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <div class="card">
+    <h1>Liuda, will you be my valentine? 💘</h1>
+    <p class="sub">Choose wisely 😄</p>
+
+    <div class="btn-row" id="arena">
+      <button id="yes" type="button">YES</button>
+      <button id="no" type="button">NO</button>
+    </div>
+  </div>
+
+  <!-- 5-second popup every 7 NO hovers -->
+  <div class="popup-overlay" id="popupNo" role="dialog" aria-modal="true">
+    <div class="popup">
+      <img src="liuda.webp" alt="Liuda" />
+      <p class="popup-text">Choose wisely &#129325;</p>
+    </div>
+  </div>
+
+  <!-- Popup after YES -->
+  <div class="popup-overlay" id="popupYes" role="dialog" aria-modal="true">
+    <div class="popup popup-yes">
+      <p class="popup-text big">You know who to text 😉</p>
+    </div>
+  </div>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const yesBtn = document.getElementById("yes");
+    const noBtn  = document.getElementById("no");
+
+    const popupNo  = document.getElementById("popupNo");
+    const popupYes = document.getElementById("popupYes");
+
+    let baseX = 0, baseY = 0;     // базові координати NO (біля YES)
+    let hoverAttempts = 0;
+
+    let popupNoTimer = null;
+    let popupYesTimer = null;
+
+    let noIsAbsolute = false;
+
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
+    }
+
+    // 1) Знімаємо реальну позицію NO коли вона стоїть "нормально" біля YES
+    // 2) Переводимо її в absolute і ставимо ТОЧНО в те саме місце
+    function lockNoToItsCurrentPlace() {
+      const a = arena.getBoundingClientRect();
+      const n = noBtn.getBoundingClientRect();
+
+      // координати NO відносно arena
+      baseX = n.left - a.left;
+      baseY = n.top  - a.top;
+
+      // робимо absolute тільки після того, як зняли координати
+      noBtn.style.position = "absolute";
+      noBtn.style.left = baseX + "px";
+      noBtn.style.top  = baseY + "px";
+      noBtn.style.zIndex = "9999"; // завжди поверх всередині арени
+
+      noIsAbsolute = true;
+    }
+
+    function moveNoNearby() {
+      if (!noIsAbsolute) return;
+
+      // радіус 2–3 розміри кнопки від бази
+      const rx = noBtn.offsetWidth  * (2 + Math.random()) * 10;
+      const ry = noBtn.offsetHeight * (2 + Math.random()) * 10;
+
+      const dx = (Math.random() - 0.5) * rx;
+      const dy = (Math.random() - 0.5) * ry;
+
+      let x = baseX + dx;
+      let y = baseY + dy;
+
+      // не даємо вилізти за межі arena
+      x = clamp(x, 6, arena.clientWidth  - noBtn.offsetWidth  - 6);
+      y = clamp(y, 6, arena.clientHeight - noBtn.offsetHeight - 6);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+
+    function showPopupNoFor5s() {
+      if (popupNoTimer) return;
+
+      popupNo.classList.add("show");
+      popupNoTimer = setTimeout(() => {
+        popupNo.classList.remove("show");
+        popupNoTimer = null;
+      }, 5000);
+    }
+
+    function showPopupYesFor5s() {
+      if (popupYesTimer) return;
+
+      popupYes.classList.add("show");
+      popupYesTimer = setTimeout(() => {
+        popupYes.classList.remove("show");
+        popupYesTimer = null;
+      }, 5000);
+    }
+
+    function onNoHover() {
+      moveNoNearby();
+
+      hoverAttempts += 1;
+      if (hoverAttempts >= 7) {
+        hoverAttempts = 0;
+        showPopupNoFor5s();
+      }
+    }
+
+    noBtn.addEventListener("mouseenter", onNoHover);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      onNoHover();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", () => {
+      showPopupYesFor5s();
+    });
+
+    // Закриття попапів кліком по фону
+    popupNo.addEventListener("click", (e) => {
+      if (e.target === popupNo) {
+        popupNo.classList.remove("show");
+        if (popupNoTimer) { clearTimeout(popupNoTimer); popupNoTimer = null; }
+      }
+    });
+    popupYes.addEventListener("click", (e) => {
+      if (e.target === popupYes) {
+        popupYes.classList.remove("show");
+        if (popupYesTimer) { clearTimeout(popupYesTimer); popupYesTimer = null; }
+      }
+    });
+
+    // Надійна ініціалізація: чекаємо повний layout
+    function init() {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lockNoToItsCurrentPlace();
+        });
+      });
+    }
+
+    window.addEventListener("load", init);
+
+    // При ресайзі повертаємо NO в рядок і заново фіксуємо біля YES
+    window.addEventListener("resize", () => {
+      noIsAbsolute = false;
+      noBtn.style.position = "static";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      init();
+    });
+
+    // Hearts
+    const hearts = document.getElementById("hearts");
+    const HEARTS_COUNT = 18;
+
+    for (let i = 0; i < HEARTS_COUNT; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = 10 + Math.random() * 18;
+      h.style.width = `${size}px`;
+      h.style.height = `${size}px`;
+      h.style.left = `${Math.random() * 100}vw`;
+      h.style.top = `${50 + Math.random() * 80}vh`;
+      h.style.opacity = `${0.25 + Math.random() * 0.55}`;
+      h.style.animationDuration = `${6 + Math.random() * 10}s`;
+      h.style.animationDelay = `${Math.random() * 6}s`;
+      hearts.appendChild(h);
+    }
+  </script>
+</body>
+</html>
